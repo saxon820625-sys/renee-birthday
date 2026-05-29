@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生日快樂 🎂</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:linear-gradient(135deg,#ffd6e7,#fff0c9);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:"Microsoft JhengHei",sans-serif;
+}
+
+.card{
+    width:95%;
+    max-width:450px;
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    animation:showCard 1s ease;
+}
+
+.card img{
+    width:100%;
+    display:block;
+}
+
+.content{
+    padding:25px;
+    text-align:center;
+}
+
+.title{
+    font-size:32px;
+    color:#ff4f81;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.message{
+    color:#666;
+    font-size:18px;
+    line-height:1.8;
+}
+
+.signature{
+    margin-top:20px;
+    color:#999;
+    font-size:16px;
+}
+
+.floating{
+    position:absolute;
+    animation:fall linear infinite;
+}
+
+@keyframes showCard{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+    }
+    to{
+        transform:translateY(110vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <img src="jerry_birthday.png">
+
+    <div class="content">
+
+        <div class="title">
+            🎂 Renee 生日快樂 🎂
+        </div>
+
+        <div class="message">
+            🍀 希望妳每天都能感到幸福 ❤️<br>
+            🎈 笑的比蛋糕更甜 ✨
+        </div>
+
+        <div class="signature">
+            Happy Birthday
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const icons = ["💖","✨","🎂","🎁","🌷","🎈"];
+
+for(let i=0;i<40;i++){
+
+    const item = document.createElement("div");
+
+    item.className = "floating";
+    item.innerHTML = icons[Math.floor(Math.random()*icons.length)];
+
+    item.style.left = Math.random()*100 + "vw";
+    item.style.fontSize = (15 + Math.random()*20) + "px";
+    item.style.animationDuration = (4 + Math.random()*5) + "s";
+
+    document.body.appendChild(item);
+}
+
+</script>
+
+</body>
+</html>
